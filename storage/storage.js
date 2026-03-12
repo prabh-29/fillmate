@@ -4,9 +4,27 @@ window.FillMateStorage = ( () => {
     const getData = async () => {
         return new Promise( (resolve) => {
             chrome.storage.local.get([STORAGE_KEY], (result) => {
+
+                if (chrome.runtime.lastError) {
+                    resolve({});
+                    return;
+                }
                 resolve(result[STORAGE_KEY] || {});
             });
         });
+    }
+
+    const setData = (data) => {
+
+        return new Promise((resolve) => {
+
+            chrome.storage.local.set(
+                { autofill_data: data },
+                resolve
+            );
+
+        });
+
     }
 
     const saveData = async (data) => {
